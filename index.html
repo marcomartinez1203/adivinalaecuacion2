@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adivina el valor de X – Juego Educativo</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div id="start-screen">
+    <h1>🎯 Adivina el valor de X</h1>
+    <p>¡Bienvenido! Pon a prueba tu habilidad para despejar la incógnita.</p>
+    
+    <div class="instructions-note">
+      <strong>Instrucciones del Juego:</strong>
+      <ul>
+        <li>Lee atentamente cada ecuación.</li>
+        <li>Tienes <strong>8 segundos</strong> para encontrar el valor de X.</li>
+        <li>Elige la opción que creas correcta.</li>
+        <li>¡Acumula puntos y completa el desafío!</li>
+      </ul>
+    </div>
+
+    <button id="startBtn" onclick="startGame()">Comenzar el Desafío</button>
+  </div>
+
+  <div class="game-container" id="game-interface">
+    <h1>🎯 Adivina el valor de X</h1>
+    <div class="progress-bar"><div id="progressBar"></div></div>
+    <div class="timer">⏱️ Tiempo: <span id="timerText">8s</span>
+      <div class="timer-bar"><div id="timerProgress"></div></div>
+    </div>
+    <div class="stats">
+      Pregunta <span id="questionCount">1</span>/<span id="totalQuestions">5</span> |
+      ✅ <span id="correctCount">0</span> correctas |
+      💯 Puntos: <span id="scoreValue">0</span>
+    </div>
+    <div class="equation" id="equationText">2x + 4 = 10</div>
+    <div class="options" id="optionsContainer"></div>
+    <div id="feedback"></div>
+    <div id="nextBtn"><button onclick="nextQuestion()">Siguiente ➡️</button></div>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>

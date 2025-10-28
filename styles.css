@@ -1,0 +1,247 @@
+:root {
+  --bg: linear-gradient(135deg, #0f172a, #1e293b);
+  --accent: #00ffc6;
+  --success: #4eff7a;
+  --error: #ff5e5e;
+  --card-bg: rgba(255, 255, 255, 0.08);
+  --text: #fff;
+  --font: "Poppins", sans-serif;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  margin: 0;
+  flex-direction: column;
+}
+
+.game-container {
+  width: 420px;
+  max-width: 90%;
+  background: var(--card-bg);
+  padding: 24px;
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(0, 255, 198, 0.2);
+  text-align: center;
+}
+
+h1 {
+  font-size: 1.7em;
+  margin-bottom: 0.5em;
+}
+
+.progress-bar {
+  height: 6px;
+  width: 100%;
+  background: rgba(255,255,255,0.1);
+  border-radius: 3px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+#progressBar {
+  height: 6px;
+  width: 0%;
+  background: var(--accent);
+  transition: width 0.3s;
+}
+
+.timer {
+  margin-bottom: 10px;
+  font-size: 0.9em;
+  color: #ccc;
+}
+
+.timer-bar {
+  height: 5px;
+  width: 100%;
+  background: rgba(255,255,255,0.1);
+  border-radius: 3px;
+  margin-top: 3px;
+}
+
+#timerProgress {
+  height: 5px;
+  background: var(--accent);
+  width: 100%;
+  transition: width 1s linear;
+}
+
+.equation {
+  background: rgba(255,255,255,0.05);
+  padding: 15px;
+  border-radius: 10px;
+  font-size: 1.4em;
+  margin-bottom: 15px;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.options button {
+  background: rgba(255,255,255,0.15);
+  border: none;
+  color: #fff;
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.options button:hover {
+  background: rgba(255,255,255,0.25);
+}
+
+.correct {
+  background: var(--success) !important;
+  color: #000 !important;
+}
+
+.incorrect {
+  background: var(--error) !important;
+}
+
+#feedback {
+  margin-top: 12px;
+  font-size: 0.95em;
+  min-height: 60px;
+}
+
+#nextBtn {
+  display: none;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+#nextBtn button {
+  background: var(--accent);
+  color: #000;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.stats {
+  margin-bottom: 12px;
+  font-size: 0.9em;
+  color: #bbb;
+}
+
+.confetti {
+  position: fixed;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  opacity: 0.9;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+.success-message {
+  color: #fff;
+  text-align: center;
+}
+
+.success-message button {
+  background: var(--accent);
+  color: #000;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Estilo para las instrucciones */
+.instructions-note {
+  font-size: 0.95em;
+  color: #ccc;
+  margin: 25px 0;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding: 15px 10px;
+  text-align: left;
+}
+
+.instructions-note strong {
+  color: var(--accent);
+  display: block;
+  margin-bottom: 10px;
+  font-size: 1.05em;
+  text-align: center;
+}
+
+.instructions-note ul {
+  list-style-type: '➡️ '; /* Viñeta personalizada */
+  padding-left: 25px;
+  margin: 0;
+}
+
+.instructions-note li {
+  margin-bottom: 8px;
+  padding-left: 5px;
+}
+
+.instructions-note li strong {
+  display: inline; /* Para que el "8 segundos" esté en la misma línea */
+  color: #fff;
+  font-weight: bold;
+  text-align: left;
+}
+/* --- Estilos para la Retroalimentación Final (Tabla) --- */
+
+.success-message h3, .success-message h4 {
+    margin-top: 20px;
+    color: var(--accent);
+}
+
+.performance-msg {
+    font-style: italic;
+    padding: 10px;
+    border: 1px dashed rgba(0, 255, 198, 0.3);
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.success-message table {
+    width: 100%;
+    margin: 20px 0;
+    border-collapse: collapse;
+    font-size: 0.9em;
+    text-align: left;
+}
+
+.success-message th {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--accent);
+}
+
+.success-message td {
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.success-message tr:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.success-message button {
+    margin-top: 20px;
+}
